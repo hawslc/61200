@@ -23,6 +23,7 @@ beyond a webfont. The links below open the live copy on GitHub Pages.
 | Lec 13 | [Connectivity, digraphs and PageRank](https://hawslc.github.io/61200/companions/lec-13.html) |
 | Lec 15 | [Basic counting, with relations as arrows](https://hawslc.github.io/61200/companions/lec-15.html) |
 | Quiz 2 | [Practice problems, step by step, Lectures 10–18](https://hawslc.github.io/61200/companions/quiz-02.html) · [board notes](https://hawslc.github.io/61200/companions/quiz-02.html#/board) |
+| Lec 22 | [Expectation: fake a coin, run a hiring season](https://hawslc.github.io/61200/companions/lec-22.html) |
 
 ## Reference
 

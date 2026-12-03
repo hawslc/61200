@@ -1,0 +1,677 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Games, One Trick</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;700&family=Public+Sans:ital,wght@0,400;0,500;0,600&display=swap">
+<style>
+:root{
+  --paper:#E7EAF0; --panel:#F7F8FB; --panel-2:#DBE0EA; --panel-3:#CDD4E1; --sunk:#EFF1F6;
+  --ink:#11141C; --ink-2:#464F61; --ink-3:#737E94; --rule:#C6CCDA; --rule-2:#AEB6C8;
+  --acc:#3733B0;  --acc-soft:#E0DFF6; --acc-line:#9C99DC;
+  --teal:#10645C; --teal-soft:#D5E8E5; --teal-line:#79B6AD;
+  --ok:#1F6338;   --ok-soft:#D7E9DC;  --ok-line:#7DB894;
+  --warn:#8A5605; --warn-soft:#F6E5CB;--warn-line:#D7AC6A;
+  --bad:#A61B12;  --bad-soft:#F8DCD9; --bad-line:#E0968E;
+  --shadow:0 1px 1px rgba(17,20,28,.05), 0 10px 26px -18px rgba(17,20,28,.5);
+  --disp:"Bricolage Grotesque","Public Sans",system-ui,sans-serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0B0D14; --panel:#141824; --panel-2:#1D2230; --panel-3:#282F40; --sunk:#10131D;
+  --ink:#E5E9F3; --ink-2:#A2ABBF; --ink-3:#727C92; --rule:#262C3B; --rule-2:#394154;
+  --acc:#9E9BFF; --acc-soft:#1C1B3E; --acc-line:#4F4B9C;
+  --teal:#45C6B4;--teal-soft:#08302C;--teal-line:#2A7268;
+  --ok:#6ACF8A;  --ok-soft:#0D2C19;  --ok-line:#2F6C45;
+  --warn:#E2AC4A;--warn-soft:#332209;--warn-line:#7D5D1C;
+  --bad:#F08074; --bad-soft:#39120E; --bad-line:#8A3A31;
+  --shadow:0 1px 1px rgba(0,0,0,.5), 0 14px 32px -22px rgba(0,0,0,.9);
+}}
+:root[data-theme="dark"]{
+  --paper:#0B0D14; --panel:#141824; --panel-2:#1D2230; --panel-3:#282F40; --sunk:#10131D;
+  --ink:#E5E9F3; --ink-2:#A2ABBF; --ink-3:#727C92; --rule:#262C3B; --rule-2:#394154;
+  --acc:#9E9BFF; --acc-soft:#1C1B3E; --acc-line:#4F4B9C;
+  --teal:#45C6B4;--teal-soft:#08302C;--teal-line:#2A7268;
+  --ok:#6ACF8A;  --ok-soft:#0D2C19;  --ok-line:#2F6C45;
+  --warn:#E2AC4A;--warn-soft:#332209;--warn-line:#7D5D1C;
+  --bad:#F08074; --bad-soft:#39120E; --bad-line:#8A3A31;
+  --shadow:0 1px 1px rgba(0,0,0,.5), 0 14px 32px -22px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp); font-weight:700; line-height:1.14; margin:0; text-wrap:balance; letter-spacing:-.02em}
+p{margin:0} strong{font-weight:600}
+button{font-family:inherit; font-size:inherit; color:inherit}
+.wrap{max-width:760px; margin:0 auto; padding:0 22px}
+.m{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-style:italic; font-size:1.05em}
+.mm{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-size:1.05em}
+
+header.hero{padding:70px 0 32px; border-bottom:1px solid var(--rule);
+  background:radial-gradient(900px 340px at 14% -10%, var(--acc-soft), transparent 62%),
+             radial-gradient(760px 300px at 92% 0%, var(--teal-soft), transparent 58%)}
+.kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--acc); font-weight:700; margin-bottom:13px}
+header.hero h1{font-size:clamp(31px,6vw,48px)}
+header.hero .sub{margin-top:15px; font-size:18.5px; color:var(--ink-2); max-width:56ch}
+
+section{padding:54px 0 6px}
+.shead{display:flex; align-items:flex-start; gap:12px; margin-bottom:6px}
+.snum{font-family:var(--mono); font-size:12px; font-weight:700; color:var(--acc); background:var(--acc-soft);
+  border:1px solid var(--acc-line); border-radius:6px; padding:3px 8px; line-height:1; flex:none;
+  margin-top:calc((clamp(24px,4vw,31px) * 1.14 - 20px) / 2)} /* centre 20px badge on h2's first line */
+section h2{font-size:clamp(24px,4vw,31px)}
+section p{margin-top:13px; max-width:64ch}
+section h3{font-size:18px; margin:30px 0 6px}
+hr.soft{border:0; border-top:1px solid var(--rule); margin:44px 0 0}
+
+.card{background:var(--panel); border:1px solid var(--rule); border-radius:13px; padding:17px 19px; margin-top:18px;
+  box-shadow:var(--shadow)}
+.card h4{font-family:var(--disp); font-size:15px; margin:0 0 10px; font-weight:700}
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase;
+  font-weight:700; padding:3px 8px; border-radius:5px; margin-bottom:9px; color:#fff; background:var(--acc)}
+:root[data-theme="dark"] .tag{color:#0B0D14}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{color:#0B0D14}}
+.note{border-left:3px solid var(--acc-line); background:var(--acc-soft); padding:12px 15px; border-radius:0 9px 9px 0;
+  margin-top:18px; font-size:15.4px}
+.note.warnb{border-left-color:var(--warn); background:var(--warn-soft)}
+.note.okb{border-left-color:var(--ok); background:var(--ok-soft)}
+
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
+.seg{display:inline-flex; border:1px solid var(--rule-2); border-radius:8px; overflow:hidden; flex-wrap:wrap}
+.seg button{background:var(--panel); border:0; padding:7px 13px; font-size:13.5px; font-weight:600; cursor:pointer;
+  border-right:1px solid var(--rule-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--acc); color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{color:#0B0D14}
+.nbtn{width:40px; height:40px; border-radius:9px; border:2px solid var(--rule-2); background:var(--panel-2);
+  font-family:var(--mono); font-weight:700; font-size:14px; cursor:pointer; transition:.12s}
+.nbtn:hover{border-color:var(--acc)}
+.nbtn[aria-pressed="true"]{background:var(--acc); color:#fff; border-color:var(--acc)}
+:root[data-theme="dark"] .nbtn[aria-pressed="true"]{color:#0B0D14}
+.btn{background:var(--panel-2); border:1px solid var(--rule-2); border-radius:8px; padding:7px 14px;
+  font-size:14px; font-weight:600; cursor:pointer; transition:.13s}
+.btn:hover{border-color:var(--acc); color:var(--acc)}
+.btn.pri{background:var(--acc); color:#fff; border-color:var(--acc)}
+:root[data-theme="dark"] .btn.pri{color:#0B0D14}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.pri{color:#0B0D14}}
+.btn:disabled{opacity:.45; cursor:default}
+input[type=range]{accent-color:var(--acc); width:100%; cursor:pointer}
+
+.out{background:var(--sunk); border:1px solid var(--rule); border-radius:10px; padding:14px 16px; margin-top:12px;
+  font-family:"Iowan Old Style",Palatino,Georgia,serif; font-size:1.12em; line-height:1.85}
+.verdict{display:inline-block; font-family:var(--mono); font-weight:700; font-size:12px; padding:3px 9px;
+  border-radius:6px; margin-left:8px; letter-spacing:.05em}
+.verdict.T{background:var(--ok-soft); color:var(--ok); border:1px solid var(--ok-line)}
+.verdict.F{background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad-line)}
+.expl{margin-top:11px; font-size:14.6px; line-height:1.55; color:var(--ink-2); font-family:var(--sans)}
+
+/* mcq */
+.opts{display:flex; flex-direction:column; gap:7px; margin-top:10px}
+.opt{text-align:left; background:var(--panel-2); border:1px solid var(--rule); border-radius:9px; padding:10px 13px;
+  font-size:14.7px; cursor:pointer; transition:.13s; line-height:1.5; display:flex; gap:10px}
+.opt:hover:not(.locked){border-color:var(--acc); background:var(--acc-soft)}
+.opt .mk{font-family:var(--mono); font-weight:700; font-size:12px; color:var(--ink-3); flex:0 0 auto}
+.opt.correct{background:var(--ok-soft); border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft); border-color:var(--bad)}
+.opt.locked{cursor:default} .opt.dim{opacity:.5}
+.fb{margin-top:11px; padding:11px 14px; border-radius:9px; font-size:14.7px; display:none; line-height:1.55}
+.fb.show{display:block}
+.fb.good{background:var(--ok-soft); border:1px solid var(--ok-line)}
+.fb.bad{background:var(--bad-soft); border:1px solid var(--bad-line)}
+
+.take{background:var(--panel); border:1px solid var(--rule); border-radius:13px; padding:20px 22px; margin-top:20px;
+  box-shadow:var(--shadow)}
+.take ol{counter-reset:s; list-style:none; padding-left:0; margin:12px 0 0}
+.take li{counter-increment:s; padding-left:38px; position:relative; margin:11px 0; line-height:1.55; font-size:15.4px}
+.take li::before{content:counter(s); position:absolute; left:0; top:1px; width:25px; height:25px; border-radius:7px;
+  background:var(--acc-soft); border:1px solid var(--acc-line); color:var(--acc); font-family:var(--mono);
+  font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center}
+footer{padding:44px 0 70px; color:var(--ink-3); font-size:13.5px; border-top:1px solid var(--rule); margin-top:46px}
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--sunk); border:1px solid var(--rule); border-radius:10px; padding:10px 13px; font-size:14.4px; line-height:1.65}
+.stat .sh{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-bottom:4px}
+.kv{font-family:var(--mono); font-size:13.2px; line-height:1.85; overflow-wrap:anywhere}
+.out.plain{font-family:var(--sans); font-size:15px; line-height:1.6}
+.dot{display:inline-block; width:11px; height:11px; border-radius:50%; vertical-align:-1px; margin-right:5px;
+  border:1px solid var(--ink-3)}
+.lbl{font-family:var(--mono); font-size:12px; color:var(--ink-3); letter-spacing:.05em}
+
+/* ---- lec-22: coins ---- */
+.keys{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px}
+.coinbtn{width:66px; height:56px; border-radius:12px; border:2px solid var(--acc-line); background:var(--acc-soft);
+  font-family:var(--mono); font-weight:700; font-size:22px; cursor:pointer; transition:.12s}
+.coinbtn:hover:not(:disabled){border-color:var(--acc)}
+.coinbtn:active:not(:disabled){transform:translateY(1px)}
+.coinbtn:disabled{opacity:.4; cursor:default}
+.flips{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; margin-top:12px}
+@media(max-width:560px){.flips{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.fl{height:34px; border-radius:7px; border:1px dashed var(--rule-2); display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-weight:700; font-size:14.5px; color:var(--ink-3); background:var(--sunk); position:relative}
+.fl.f{border-style:solid; color:var(--ink); background:var(--panel-2)}
+.fl.cur{border:2px solid var(--acc)}
+.fl.ra{background:var(--acc-soft); border-color:var(--acc-line)}
+.fl.rb{background:var(--teal-soft); border-color:var(--teal-line)}
+.fl.w4::after{content:""; position:absolute; left:3px; right:3px; bottom:3px; height:3px; border-radius:2px; background:var(--warn)}
+.rowlbl{font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);
+  font-weight:700; margin-top:16px}
+.big{font-family:var(--disp); font-weight:700; font-size:26px; line-height:1.1; color:var(--ink)}
+.stat .big small{font-family:var(--sans); font-size:13.5px; font-weight:500; color:var(--ink-3)}
+.hbox{background:var(--sunk); border:1px solid var(--rule); border-radius:10px; margin-top:12px; padding:6px 4px 2px}
+.hbox svg{display:block; width:100%; height:auto}
+svg .hb{fill:var(--panel-3)}
+svg .hb.you{fill:var(--acc)}
+svg .hb.real{stroke:var(--teal); stroke-width:3; fill:var(--teal-soft)}
+svg .hb.you.real{fill:var(--acc)}
+svg .ax{font-family:var(--mono); font-size:11px; fill:var(--ink-3); text-anchor:middle}
+svg polygon.mk-you{fill:var(--acc)} svg text.mk-you{fill:var(--acc)}
+svg polygon.mk-real{fill:var(--teal)} svg text.mk-real{fill:var(--teal)}
+@media(max-width:560px){svg .ax{font-size:17px} svg .meanl{font-size:17px}}
+svg .mean{stroke:var(--ink); stroke-width:1.6; stroke-dasharray:5 4}
+svg .meanl{font-family:var(--mono); font-size:11.5px; font-weight:700; fill:var(--ink)}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:13.4px; color:var(--ink-2); margin-top:8px}
+.sw{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px}
+.verd{margin-top:12px; font-size:15.2px; line-height:1.6}
+.verd p{margin-top:6px}
+.after[hidden]{display:none}
+.after{animation:rise .35s ease}
+@keyframes rise{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+@media(prefers-reduced-motion:reduce){.after{animation:none}}
+.lock{margin-top:18px; border:1px dashed var(--rule-2); border-radius:11px; padding:13px 16px; color:var(--ink-3);
+  font-size:14.6px; display:flex; gap:10px; align-items:center}
+.lock[hidden]{display:none}
+
+/* ---- lec-22: hiring ---- */
+.hgrid{display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; margin-top:12px}
+.hc{height:34px; border-radius:6px; border:1px solid var(--rule-2); background:var(--panel-3);
+  font-family:var(--mono); font-size:12.5px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  color:var(--ink-3); padding:0; transition:background .15s}
+.hc.next{border:2px solid var(--acc); background:var(--acc-soft); cursor:pointer; color:var(--acc)}
+.hc.seen{background:var(--sunk); color:var(--ink-3); font-weight:500}
+.hc.hire{background:var(--ok-soft); border:2px solid var(--ok); color:var(--ok)}
+.hc.best{box-shadow:0 0 0 3px var(--ok-line)}
+@media(max-width:560px){.hc{height:30px; font-size:10.5px}}
+.counter{font-family:var(--mono); font-size:13px; color:var(--ink-2); margin-top:10px}
+.counter b{color:var(--ink)}
+.tbl{width:100%; border-collapse:collapse; margin-top:12px; font-size:14.4px}
+.tbl td,.tbl th{padding:6px 8px; border-bottom:1px solid var(--rule); text-align:right}
+.tbl th{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); font-weight:700}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.sl{display:flex; align-items:center; gap:12px; margin-top:12px}
+.sl output{font-family:var(--mono); font-weight:700; min-width:88px; text-align:right}
+
+/* ---- Space = blank screen (presenting) ---- */
+#blank{position:fixed; inset:0; z-index:1000; background:var(--paper); display:none}
+#blank.on{display:block}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">6.1200 · after Lecture 22</div>
+    <h1>Two games, one trick</h1>
+    <p class="sub">First you pretend to be a coin, then you run a hiring season. Play each one before reading the math: it
+      stays hidden until you’ve finished.</p>
+  </div>
+</header>
+
+<!-- ================= 1. coin ================= -->
+<section id="s1">
+  <div class="wrap">
+    <div class="shead"><span class="snum">1</span><h2>Can you fake a coin?</h2></div>
+    <p>Type 20 coin flips the way a fair coin would produce them. Don’t overthink it, and don’t use anything random. Just
+      write down what looks random to you.</p>
+
+    <div class="card">
+      <span class="tag">Try it</span>
+      <h4>Type 20 flips. The keyboard’s <span class="mm">H</span> and <span class="mm">T</span> work too, and
+        Backspace undoes one.</h4>
+      <div class="keys">
+        <button class="coinbtn" id="kH" aria-label="Heads">H</button>
+        <button class="coinbtn" id="kT" aria-label="Tails">T</button>
+        <button class="btn" id="kBack">Undo</button>
+        <button class="btn" id="kClear">Clear</button>
+        <span class="lbl" id="kCount">0 / 20</span>
+      </div>
+      <div class="flips" id="userFlips" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn pri" id="cmpBtn" disabled>Done. Now flip a real coin 20 times</button>
+      </div>
+
+      <div id="cmp" hidden>
+        <div class="rowlbl">You</div>
+        <div class="flips" id="youRow"></div>
+        <div class="rowlbl">A real coin</div>
+        <div class="flips" id="realRow"></div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--acc-soft);border:1px solid var(--acc-line)"></span><span class="sw" style="background:var(--teal-soft);border:1px solid var(--teal-line)"></span>alternate shading = one run</span>
+          <span><span class="sw" style="background:var(--warn);height:4px;vertical-align:3px"></span>part of a run of four or more</span>
+        </div>
+        <div class="stats" id="cmpStats"></div>
+        <div class="row">
+          <div class="seg" id="histSeg">
+            <button aria-pressed="true" data-k="runs">Runs</button>
+            <button aria-pressed="false" data-k="win">Windows of four</button>
+          </div>
+          <button class="btn" id="reflip">Flip the real coin again</button>
+        </div>
+        <div class="hbox"><svg id="hist" viewBox="0 0 640 200" role="img" aria-label="Distribution for a fair coin"></svg></div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--panel-3)"></span>how often a fair coin lands here</span>
+          <span><span class="sw" style="background:var(--acc)"></span>you</span>
+          <span><span class="sw" style="background:var(--teal-soft);border:2px solid var(--teal)"></span>the real coin</span>
+        </div>
+        <div class="verd" id="verd"></div>
+        <div class="row"><button class="btn" id="again">Try again with new flips</button></div>
+      </div>
+    </div>
+
+    <div class="lock" id="lock1">🔒 Finish your 20 flips and compare them with a real coin. The explanation appears after that.</div>
+
+    <div class="after" id="after1" hidden>
+      <h3>Why a coin makes 10.5 runs</h3>
+      <p>A <strong>run</strong> is a maximal block of equal flips: <span class="mm">HHTHHH</span> has three runs. To count
+        runs, count where they start. The first run starts at flip 1, and every other run starts at a flip that differs
+        from the flip before it. So let</p>
+      <div class="out"><span class="m">I<sub>i</sub></span> = 1 if flip <span class="m">i</span> differs from flip
+        <span class="m">i</span> − 1, and 0 otherwise, &nbsp;for <span class="m">i</span> = 2, …, 20.<br>
+        <span class="m">R</span> = 1 + <span class="m">I</span><sub>2</sub> + <span class="m">I</span><sub>3</sub> + … +
+        <span class="m">I</span><sub>20</sub></div>
+      <p>An indicator’s expectation is its probability:
+        Ex[<span class="m">I<sub>i</sub></span>] = Pr[<span class="m">I<sub>i</sub></span> = 1] = 1/2, because flip
+        <span class="m">i</span> either matches flip <span class="m">i</span> − 1 or doesn’t, fifty-fifty. Then linearity
+        of expectation does the rest:</p>
+      <div class="out">Ex[<span class="m">R</span>] = 1 + Ex[<span class="m">I</span><sub>2</sub>] + … +
+        Ex[<span class="m">I</span><sub>20</sub>] = 1 + 19 · 1/2 = 10.5</div>
+      <div class="note">Nobody ever gets 10.5 runs, the same way a die never shows 7/2.
+        Ex[<span class="m">R</span>] is a weighted average, not a value you expect to see.</div>
+
+      <h3>Why a coin makes 17/8 windows of four</h3>
+      <p>A <strong>window</strong> is four consecutive flips. In 20 flips there are 17 of them, starting at flips 1
+        through 17. Let <span class="m">J<sub>k</sub></span> = 1 if flips <span class="m">k</span>, …,
+        <span class="m">k</span> + 3 are all the same. That’s <span class="mm">HHHH</span> or <span class="mm">TTTT</span>,
+        2 of the 16 equally likely patterns, so Pr[<span class="m">J<sub>k</sub></span> = 1] = 1/8.</p>
+      <div class="out"><span class="m">W</span> = <span class="m">J</span><sub>1</sub> + … + <span class="m">J</span><sub>17</sub>,
+        &nbsp;&nbsp;Ex[<span class="m">W</span>] = 17 · 1/8 = 2.125</div>
+      <div class="note warnb"><strong>These indicators are far from independent.</strong> If <span class="m">J</span><sub>5</sub> = 1,
+        then flips 6, 7, 8 already match, so <span class="m">J</span><sub>6</sub> = 1 with probability 1/2, not 1/8.
+        Linearity doesn’t care: Ex[<span class="m">R</span><sub>1</sub> + <span class="m">R</span><sub>2</sub>] =
+        Ex[<span class="m">R</span><sub>1</sub>] + Ex[<span class="m">R</span><sub>2</sub>] holds for <em>any</em> random
+        variables. That’s also why the cellphone check came out to 1.</div>
+      <div class="note">What gives people away: they expect a fair coin to look balanced over every short stretch, so
+        they switch too often and avoid streaks. A real coin produces at least one run of four or more in about 3 out of 4
+        sequences of 20 flips.</div>
+
+      <div class="card">
+        <span class="tag">Check</span>
+        <h4>Same 20 fair flips. What is the expected number of places where an <span class="mm">H</span> is immediately
+          followed by a <span class="mm">T</span>?</h4>
+        <div class="opts" id="q1"></div>
+        <div class="fb" id="q1fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><hr class="soft"></div>
+</section>
+
+<!-- ================= 2. hiring ================= -->
+<section id="s2">
+  <div class="wrap">
+    <div class="shead"><span class="snum">2</span><h2>Hire whoever beats everyone so far</h2></div>
+    <p>A hundred candidates interview, one per day, in random order. You decide on the spot, and your rule is simple:
+      <strong>hire a candidate if they’re better than everyone you’ve interviewed before</strong>. Each new hire replaces the
+      previous one, and the first candidate is always hired.</p>
+
+    <div class="card">
+      <span class="tag">Guess first</span>
+      <h4>Over the whole season, how many people will you hire?</h4>
+      <div class="row"><div class="seg" id="guess">
+        <button aria-pressed="false" data-g="0">1–3</button>
+        <button aria-pressed="false" data-g="1">4–7</button>
+        <button aria-pressed="false" data-g="2">8–15</button>
+        <button aria-pressed="false" data-g="3">16–30</button>
+        <button aria-pressed="false" data-g="4">more than 30</button>
+      </div></div>
+    </div>
+
+    <div class="card" id="hireCard" style="opacity:.5">
+      <span class="tag">Try it</span>
+      <h4>Interview them. Scores run from 1 to 100, and higher is better.</h4>
+      <div class="row">
+        <button class="btn pri" id="hNext" disabled>Interview next</button>
+        <button class="btn" id="hRest" disabled>Interview the rest</button>
+        <button class="btn" id="hNew" disabled>New season</button>
+      </div>
+      <div class="counter" id="hCount"></div>
+      <div class="hgrid" id="hGrid"></div>
+      <div class="out plain" id="hDone" hidden></div>
+    </div>
+
+    <div class="lock" id="lock2">🔒 Make a guess and finish a season. The explanation appears after that.</div>
+
+    <div class="after" id="after2" hidden>
+      <h3>Why it’s about 5</h3>
+      <p>Write the number of hires as a sum of indicators, one per day:</p>
+      <div class="out"><span class="m">I<sub>i</sub></span> = 1 if candidate <span class="m">i</span> is the best of
+        candidates 1, …, <span class="m">i</span>, and 0 otherwise.<br>
+        hires = <span class="m">I</span><sub>1</sub> + <span class="m">I</span><sub>2</sub> + … + <span class="m">I</span><sub>100</sub></div>
+      <p>What is Pr[<span class="m">I<sub>i</sub></span> = 1]? The first <span class="m">i</span> candidates arrive in a
+        random order, so the best of them is equally likely to be in any of those <span class="m">i</span> positions. It’s
+        in the last one with probability 1/<span class="m">i</span>. By linearity,</p>
+      <div class="out">Ex[hires] = 1 + 1/2 + 1/3 + … + 1/100 = <span class="m">H</span><sub>100</sub> ≈ 5.19</div>
+      <div class="note">Candidate 1 is always hired, candidate 2 half the time, and candidate 100 only once in 100 seasons.
+        Late candidates almost never get hired because the bar has already been set by everyone before them.</div>
+
+      <div class="card">
+        <span class="tag">Try it</span>
+        <h4>Change the number of candidates. Then run 500 seasons and compare the average with
+          <span class="m">H<sub>n</sub></span>.</h4>
+        <div class="sl">
+          <input type="range" id="nSl" min="0" max="11" step="1" value="3" aria-label="Number of candidates">
+          <output id="nOut">n = 100</output>
+        </div>
+        <table class="tbl">
+          <tr><th></th><th>value</th></tr>
+          <tr><td>Ex[hires] = <span class="m">H<sub>n</sub></span></td><td id="tH"></td></tr>
+          <tr><td>ln <span class="m">n</span>, for comparison</td><td id="tL"></td></tr>
+          <tr><td>average over 500 simulated seasons</td><td id="tS">—</td></tr>
+        </table>
+        <div class="row"><button class="btn" id="simBtn">Run 500 seasons</button><span class="lbl" id="simNote"></span></div>
+      </div>
+      <div class="note"><span class="m">H<sub>n</sub></span> ∼ ln <span class="m">n</span>, the harmonic sum from earlier in the
+        term. Ten times as many candidates adds only about ln 10 ≈ 2.3 hires. Even with a million candidates you expect
+        fewer than 15.</div>
+
+      <div class="card">
+        <span class="tag">Check</span>
+        <h4>Back to 100 candidates. How many hires do you expect among candidates 51 through 100?</h4>
+        <div class="opts" id="q2"></div>
+        <div class="fb" id="q2fb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><hr class="soft"></div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <div class="lock" id="lock3">🔒 The short version appears once you’ve finished both games.</div>
+    <div class="take after" id="take" hidden>
+      <h3 style="font-size:19px">The short version</h3>
+      <ol>
+        <li><strong>Count with indicators.</strong> Runs are 1 + switches and hires are best-of-the-first-<span class="m">i</span>
+          days. Write the count as a sum of 0/1 variables, and use Ex[<span class="m">I</span>] = Pr[<span class="m">I</span> = 1].</li>
+        <li><strong>Add expectations without checking independence.</strong> Overlapping windows depend on each other, and
+          linearity holds anyway.</li>
+        <li><strong>Don’t expect to see the expected value.</strong> 10.5 runs and 5.19 hires never happen. They’re
+          averages.</li>
+        <li><strong>Best-so-far events are rare.</strong> There are only about ln <span class="m">n</span> of them, which is
+          why a human who switches every couple of flips is easy to catch.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div id="blank" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap">6.1200J / 18.062J · a short companion to Lecture 22, expectation, Fall 2026.</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function $(id){return document.getElementById(id);}
+function S(tag,attrs,parent){var e=document.createElementNS(NS,tag),k;for(k in attrs){if(attrs.hasOwnProperty(k)){e.setAttribute(k,attrs[k]);}}if(parent){parent.appendChild(e);}return e;}
+function H(tag,cls,html,parent){var e=document.createElement(tag);if(cls){e.className=cls;}if(html!==undefined&&html!==null){e.innerHTML=html;}if(parent){parent.appendChild(e);}return e;}
+function clear(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+function m(s){return '<span class="m">'+s+'</span>';}
+function pct(p){var x=p*100; return x<1?"under 1%":(x<10?x.toFixed(1):Math.round(x))+"%";}
+var done={coin:false,hire:false};
+function maybeTake(){ if(done.coin&&done.hire){ $("take").hidden=false; $("lock3").hidden=true; } }
+
+/* ---------- multiple-choice helper ---------- */
+function mcq(box,fb,opts){
+  if(!box) return;
+  var L="ABCD", btns=[];
+  opts.forEach(function(o,i){
+    var b=H("button","opt",'<span class="mk">'+L[i]+'</span><span>'+o.t+'</span>',box);
+    btns.push(b);
+    b.addEventListener("click",function(){
+      if(b.classList.contains("locked")) return;
+      fb.className="fb show "+(o.ok?"good":"bad"); fb.innerHTML=o.fb;
+      if(o.ok){ btns.forEach(function(x,j){ x.classList.add("locked"); if(j!==i) x.classList.add("dim"); }); b.classList.add("correct"); }
+      else { b.classList.add("wrong","locked"); }
+    });
+  });
+}
+
+/* =================== 1. coin =================== */
+var N=20, user=[], real=[], histKind="runs";
+
+/* exact distributions for a fair coin */
+function C(n,k){var r=1,j;for(j=1;j<=k;j++){r=r*(n-k+j)/j;}return r;}
+var PR={},r; for(r=1;r<=N;r++){ PR[r]=C(N-1,r-1)/Math.pow(2,N-1); }
+var PW=(function(){
+  var dp={"1,0":1},i,k,nd,a,p,k1,k2,out={};
+  for(i=2;i<=N;i++){ nd={};
+    for(k in dp){ if(!dp.hasOwnProperty(k)) continue; a=k.split(","); var Lr=+a[0],w=+a[1]; p=dp[k]/2;
+      k1=(Lr+1)+","+(w+(Lr+1>=4?1:0)); nd[k1]=(nd[k1]||0)+p;
+      k2="1,"+w; nd[k2]=(nd[k2]||0)+p; }
+    dp=nd; }
+  for(k in dp){ if(dp.hasOwnProperty(k)){ var ww=+k.split(",")[1]; out[ww]=(out[ww]||0)+dp[k]; } }
+  return out;
+})();
+function cdfLE(P,x){var s=0,k;for(k in P){if(P.hasOwnProperty(k)&&+k<=x)s+=P[k];}return s;}
+function cdfGE(P,x){var s=0,k;for(k in P){if(P.hasOwnProperty(k)&&+k>=x)s+=P[k];}return s;}
+
+function stats(s){
+  var runs=1,longest=1,cur=1,win=0,i,lens=[];
+  for(i=1;i<s.length;i++){
+    if(s[i]===s[i-1]){cur++;} else {lens.push(cur);runs++;cur=1;}
+    if(cur>longest) longest=cur;
+  }
+  lens.push(cur);
+  lens.forEach(function(L){ if(L>=4) win+=L-3; });
+  return {runs:runs,longest:longest,win:win,lens:lens};
+}
+
+function drawEntry(){
+  var box=$("userFlips"); clear(box);
+  for(var i=0;i<N;i++){
+    var c=H("div","fl"+(i<user.length?" f":"")+(i===user.length?" cur":""),i<user.length?user[i]:"",box);
+  }
+  $("kCount").textContent=user.length+" / "+N;
+  $("kH").disabled=$("kT").disabled=user.length>=N;
+  $("cmpBtn").disabled=user.length<N;
+}
+function add(ch){ if(user.length>=N||!$("cmp").hidden) return; user.push(ch); drawEntry(); }
+$("kH").addEventListener("click",function(){add("H");});
+$("kT").addEventListener("click",function(){add("T");});
+$("kBack").addEventListener("click",function(){ if(!$("cmp").hidden) return; user.pop(); drawEntry(); });
+$("kClear").addEventListener("click",function(){ if(!$("cmp").hidden) return; user=[]; drawEntry(); });
+document.addEventListener("keydown",function(ev){
+  var t=ev.target, tag=t&&t.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||(t&&t.isContentEditable)) return;
+  if(ev.metaKey||ev.ctrlKey||ev.altKey) return;
+  var k=ev.key;
+  if(k==="h"||k==="H"){ add("H"); }
+  else if(k==="t"||k==="T"){ add("T"); }
+  else if(k==="Backspace" && $("cmp").hidden && user.length){ ev.preventDefault(); user.pop(); drawEntry(); }
+});
+
+function drawRow(box,s){
+  clear(box); var st=stats(s), i=0, shade=0;
+  st.lens.forEach(function(L){
+    for(var j=0;j<L;j++,i++){
+      H("div","fl f "+(shade?"rb":"ra")+(L>=4?" w4":""),s[i],box);
+    }
+    shade=1-shade;
+  });
+}
+function flipReal(){ real=[]; for(var i=0;i<N;i++){ real.push(Math.random()<0.5?"H":"T"); } }
+
+function statCard(title,you,coin,ex){
+  return '<div class="stat"><div class="sh">'+title+'</div>'+
+    '<div class="big">'+you+' <small>you</small> · '+coin+' <small>real coin</small></div>'+
+    '<div class="lbl" style="margin-top:4px">a fair coin averages '+ex+'</div></div>';
+}
+
+function drawHist(){
+  var svg=$("hist"); clear(svg);
+  var us=stats(user), rs=stats(real), P, lo, hi, mean, uX, rX, lab;
+  if(histKind==="runs"){ P=PR; lo=2; hi=19; mean=10.5; uX=us.runs; rX=rs.runs; lab="runs"; }
+  else { P=PW; lo=0; hi=12; mean=2.125; uX=us.win; rX=rs.win; lab="windows of four"; }
+  lo=Math.min(lo,uX,rX); hi=Math.max(hi,uX,rX);
+  var W=640, X0=20, X1=620, Y0=160, top=40, n=hi-lo+1, bw=(X1-X0)/n, max=0, x;
+  for(x=lo;x<=hi;x++){ max=Math.max(max,P[x]||0); }
+  for(x=lo;x<=hi;x++){
+    var p=P[x]||0, h=p/max*(Y0-top), cls="hb"+(x===uX?" you":"")+(x===rX?" real":"");
+    if(x===uX||x===rX){ h=Math.max(h,4); }
+    S("rect",{"class":cls,x:X0+(x-lo)*bw+bw*0.12,y:Y0-h,width:bw*0.76,height:h,rx:2},svg);
+    if(n<=22||x%2===0){ var tx=S("text",{"class":"ax",x:X0+(x-lo+0.5)*bw,y:Y0+16},svg); tx.textContent=x; }
+  }
+  function marker(xv,label,cls,dy){
+    var cx=X0+(xv-lo+0.5)*bw, h=Math.max((P[xv]||0)/max*(Y0-top),4), y=Y0-h-6-dy;
+    S("polygon",{"class":cls,points:(cx-5)+","+(y-7)+" "+(cx+5)+","+(y-7)+" "+cx+","+y},svg);
+    var tl=S("text",{"class":"meanl "+cls,x:cx,y:y-11,"text-anchor":"middle"},svg); tl.textContent=label;
+  }
+  marker(rX,"coin","mk-real",uX===rX?18:0);
+  marker(uX,"you","mk-you",0);
+  var mx=X0+(mean-lo+0.5)*bw;
+  S("line",{"class":"mean",x1:mx,x2:mx,y1:6,y2:Y0},svg);
+  var t=S("text",{"class":"meanl",x:mx+6,y:16},svg); t.textContent="Ex = "+(histKind==="runs"?"10.5":"17/8");
+  var t2=S("text",{"class":"ax",x:W/2,y:196},svg); t2.textContent="number of "+lab+" in 20 flips";
+}
+
+function verdict(){
+  var u=stats(user), out=[];
+  if(u.runs>=13){ out.push("You made <strong>"+u.runs+" runs</strong>. A fair coin makes that many or more only "+pct(cdfGE(PR,u.runs))+" of the time, so you switched sides more often than a coin does."); }
+  else if(u.runs<=8){ out.push("You made <strong>"+u.runs+" runs</strong>. A fair coin makes that few or fewer only "+pct(cdfLE(PR,u.runs))+" of the time, so your sequence is streakier than a coin’s."); }
+  else { out.push("You made <strong>"+u.runs+" runs</strong>, right in a fair coin’s comfort zone. The run count doesn’t give you away."); }
+  if(u.win===0){ out.push("You have <strong>no windows of four</strong> (your longest run is "+u.longest+"). A fair coin does that only "+pct(PW[0])+" of the time. Not proof on its own, but people avoid streaks far more often than coins do."); }
+  else if(u.win<=1){ out.push("You have only <strong>"+u.win+" window of four</strong>. A fair coin has that few or fewer "+pct(cdfLE(PW,u.win))+" of the time."); }
+  else { out.push("You have <strong>"+u.win+" windows of four</strong>, which is plausible for a real coin. You weren’t afraid of streaks."); }
+  $("verd").innerHTML="<p>"+out.join("</p><p>")+"</p>";
+}
+
+function showCompare(){
+  drawRow($("youRow"),user); drawRow($("realRow"),real);
+  var u=stats(user), c=stats(real);
+  $("cmpStats").innerHTML=statCard("Runs",u.runs,c.runs,"10.5")+statCard("Windows of four",u.win,c.win,"17/8 = 2.125");
+  drawHist(); verdict();
+}
+$("cmpBtn").addEventListener("click",function(){
+  if(user.length<N) return;
+  flipReal(); $("cmp").hidden=false; showCompare();
+  $("kH").disabled=$("kT").disabled=true; $("cmpBtn").disabled=true;
+  if(!done.coin){ done.coin=true; $("after1").hidden=false; $("lock1").hidden=true; maybeTake(); }
+});
+$("reflip").addEventListener("click",function(){ flipReal(); showCompare(); });
+$("again").addEventListener("click",function(){ user=[]; $("cmp").hidden=true; drawEntry(); $("kH").focus(); });
+Array.prototype.forEach.call($("histSeg").querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(){
+    histKind=b.getAttribute("data-k");
+    Array.prototype.forEach.call($("histSeg").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    drawHist();
+  });
+});
+drawEntry();
+
+mcq($("q1"),$("q1fb"),[
+  {t:"19/4 = 4.75",ok:true,fb:"Right. There are 19 adjacent pairs (flips <span class=\"m\">i</span>, <span class=\"m\">i</span> + 1 for <span class=\"m\">i</span> = 1, …, 19). Each one is <span class=\"mm\">HT</span> with probability 1/4, so by linearity the answer is 19 · 1/4. Neighboring pairs overlap and depend on each other, and that doesn’t matter."},
+  {t:"20/4 = 5",ok:false,fb:"Count the pairs. Twenty flips have only 19 adjacent pairs, because the last flip has nothing after it."},
+  {t:"19/2 = 9.5",ok:false,fb:"That’s the expected number of <em>switches</em> (<span class=\"mm\">HT</span> or <span class=\"mm\">TH</span>). Only half of those go from <span class=\"mm\">H</span> to <span class=\"mm\">T</span>, so each pair counts with probability 1/4."},
+  {t:"You can’t add them up, because overlapping pairs aren’t independent",ok:false,fb:"Linearity of expectation needs no independence, and that’s exactly why it’s so useful. Independence matters for Pr[<span class=\"m\">A</span> ∩ <span class=\"m\">B</span>] = Pr[<span class=\"m\">A</span>] · Pr[<span class=\"m\">B</span>], not for sums of expectations."}
+]);
+
+/* =================== 2. hiring =================== */
+var M=100, scores=[], seen=0, hires=[], best=0, guess=-1;
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function newSeason(){ scores=[]; for(var i=1;i<=M;i++) scores.push(i); shuffle(scores); seen=0; hires=[]; best=0; $("hDone").hidden=true; drawHire(); }
+function drawHire(){
+  var g=$("hGrid"); clear(g);
+  var lastHire=hires.length?hires[hires.length-1]:-1;
+  for(var i=0;i<M;i++){
+    var cls="hc", txt="";
+    if(i<seen){ txt=scores[i]; cls+=hires.indexOf(i)>=0?" hire":" seen"; if(i===lastHire) cls+=" best"; }
+    else if(i===seen && guess>=0){ cls+=" next"; txt="?"; }
+    var b=H("button",cls,String(txt),g);
+    b.setAttribute("aria-label", i<seen?("Candidate "+(i+1)+", score "+scores[i]+(hires.indexOf(i)>=0?", hired":"")):("Candidate "+(i+1)+", not yet interviewed"));
+    if(i===seen && guess>=0){ b.addEventListener("click",function(){ step(); }); } else { b.tabIndex=-1; }
+  }
+  var live=guess>=0;
+  $("hNext").disabled=!live||seen>=M; $("hRest").disabled=!live||seen>=M; $("hNew").disabled=!live;
+  $("hCount").innerHTML=live?("Interviewed <b>"+seen+"</b> / "+M+" · hired <b>"+hires.length+"</b>"+(seen?" · best so far <b>"+best+"</b>":"")):"Make a guess above to start interviewing.";
+}
+function step(){
+  if(seen>=M) return;
+  if(scores[seen]>best){ best=scores[seen]; hires.push(seen); }
+  seen++;
+  if(seen>=M) finish();
+  drawHire();
+}
+function finish(){
+  var k=hires.length, days=hires.map(function(i){return i+1;});
+  var buckets=[[1,3],[4,7],[8,15],[16,30],[31,100]], g=buckets[guess];
+  var hit=k>=g[0]&&k<=g[1];
+  var guessTxt=["1–3","4–7","8–15","16–30","more than 30"][guess];
+  var note=guess===1?"You guessed 4–7, the right range on average.":
+    (guess>1?"You guessed "+guessTxt+". Most people guess too high, because it feels like a new best should turn up every so often.":"You guessed 1–3. That’s a little low on average, but you were right that new bests are rare.");
+  $("hDone").innerHTML="You hired <strong>"+k+"</strong> "+(k===1?"person":"people")+", on day"+(k===1?" ":"s ")+days.join(", ")+". "+note;
+  $("hDone").hidden=false;
+  if(!done.hire){ done.hire=true; $("after2").hidden=false; $("lock2").hidden=true; maybeTake(); }
+}
+$("hNext").addEventListener("click",step);
+$("hRest").addEventListener("click",function(){ while(seen<M){ if(scores[seen]>best){best=scores[seen];hires.push(seen);} seen++; } finish(); drawHire(); });
+$("hNew").addEventListener("click",newSeason);
+Array.prototype.forEach.call($("guess").querySelectorAll("button"),function(b){
+  b.addEventListener("click",function(){
+    guess=+b.getAttribute("data-g");
+    Array.prototype.forEach.call($("guess").querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    $("hireCard").style.opacity=""; drawHire();
+  });
+});
+newSeason();
+
+/* n slider */
+var NS_=[10,20,50,100,200,500,1000,2000,5000,10000,100000,1000000];
+function Hn(n){ var s=0; for(var i=n;i>=1;i--) s+=1/i; return s; }
+function nShow(){
+  var n=NS_[+$("nSl").value];
+  $("nOut").textContent="n = "+n.toLocaleString("en-US");
+  $("tH").textContent=Hn(n).toFixed(3); $("tL").textContent=Math.log(n).toFixed(3); $("tS").textContent="—";
+  var ok=n<=10000; $("simBtn").disabled=!ok; $("simNote").textContent=ok?"":"too many to simulate in your browser. Trust the formula.";
+}
+$("nSl").addEventListener("input",nShow);
+$("simBtn").addEventListener("click",function(){
+  var n=NS_[+$("nSl").value], T=500, tot=0, t, i, b, v;
+  for(t=0;t<T;t++){ b=-1; for(i=0;i<n;i++){ v=Math.random(); if(v>b){ b=v; tot++; } } }
+  $("tS").textContent=(tot/T).toFixed(3);
+});
+nShow();
+
+mcq($("q2"),$("q2fb"),[
+  {t:"About 2.6, half of <span class=\"m\">H</span><sub>100</sub>, since it’s half the candidates",ok:false,fb:"The hires aren’t spread evenly. Early candidates are hired far more often (Pr = 1/<span class=\"m\">i</span>), so the second half gets much less than half of them."},
+  {t:"Exactly 1/2, the probability that the overall best is in the second half",ok:false,fb:"That’s Pr[at least one hire in the second half]. The expectation is larger, because some seasons have two or three late hires. It isn’t a 0/1 count."},
+  {t:"About 0.69",ok:true,fb:"Right: 1/51 + 1/52 + … + 1/100 = <span class=\"m\">H</span><sub>100</sub> − <span class=\"m\">H</span><sub>50</sub> ≈ ln 2 ≈ 0.69. The whole second half, fifty candidates, is worth less than one hire on average."},
+  {t:"About 4.19, everything except the guaranteed first hire",ok:false,fb:"That’s candidates 2 through 100. Candidates 2 through 50 account for most of it: 1/2 + 1/3 + … + 1/50 ≈ 3.5."}
+]);
+
+/* ---------- Space toggles a blank screen; never scrolls ---------- */
+(function(){
+  var blank=document.getElementById('blank');
+  if(!blank) return;
+  document.addEventListener('keydown',function(ev){
+    if(ev.key!==' ' && ev.code!=='Space') return;
+    var t=ev.target, tag=t && t.tagName;
+    if(tag==='INPUT' || tag==='TEXTAREA' || (t && t.isContentEditable)) return;
+    ev.preventDefault();
+    if(ev.repeat) return;
+    blank.classList.toggle('on');
+  });
+})();
+})();
+</script>
